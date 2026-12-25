@@ -1,0 +1,132 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(160deg, #e9d5ff, #c084fc, #7c3aed);
+  color: #4c1d95;
+  overflow-x: hidden;
+}
+
+#floaties {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floaty {
+  position: absolute;
+  bottom: -60px;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  to { transform: translateY(-115vh) rotate(360deg); }
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 24px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.92);
+  border: 4px dashed #c084fc;
+  border-radius: 32px;
+  box-shadow: 0 20px 50px rgba(76, 29, 149, 0.35);
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-weight: 400;
+  font-size: clamp(2rem, 10vw, 2.8rem);
+  color: #7c3aed;
+}
+
+h2 {
+  margin: 8px 0 14px;
+  font-size: 1.3rem;
+}
+
+.hint { margin-bottom: 18px; }
+
+button {
+  font: 700 1rem 'Quicksand', sans-serif;
+  color: #fff;
+  background: #8b5cf6;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #5b21b6;
+}
+
+button:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #5b21b6;
+}
+
+.message {
+  margin-top: 24px;
+  padding: 18px;
+  background: #f3e8ff;
+  border-radius: 20px;
+  line-height: 1.6;
+  animation: pop 0.6s ease;
+}
+
+.message[hidden] { display: none; }
+
+.message p + p { margin-top: 10px; }
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.7); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Cake */
+.cake {
+  width: 140px;
+  margin: 0 auto 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flame {
+  width: 16px;
+  height: 24px;
+  background: radial-gradient(circle at 50% 70%, #fff7ae, #fb923c);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: flicker 0.4s ease-in-out infinite alternate;
+}
+
+.flame.out { visibility: hidden; }
+
+@keyframes flicker {
+  to { transform: scale(1.15) rotate(4deg); }
+}
+
+.candle {
+  width: 10px;
+  height: 32px;
+  background: repeating-linear-gradient(45deg, #fff, #fff 5px, #a855f7 5px, #a855f7 10px);
+}
+
+.layer {
+  height: 34px;
+  border-radius: 12px 12px 4px 4px;
+  border-top: 10px solid #f5d0fe;
+}
+
+.top    { width: 100px; background: #c084fc; }
+.bottom { width: 140px; background: #9333ea; }
